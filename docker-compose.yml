@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    restart: always
+    env_file: .env
+    ports:
+      - 3000:3000
+    command: npm run start:dev
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /usr/src/app/src
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: package.json
+    networks:
+      - mailer
+
+networks:
+  mailer:
+    external: true
